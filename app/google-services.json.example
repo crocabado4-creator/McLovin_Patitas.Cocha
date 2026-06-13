@@ -1,0 +1,30 @@
+{
+  "_comment": "Renombra o copia este archivo como app/google-services.json desde Firebase Console (Configuración del proyecto > Tus apps > Android).",
+  "project_info": {
+    "project_number": "REEMPLAZAR",
+    "project_id": "patitascocha-a05d7",
+    "storage_bucket": "patitascocha-a05d7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "REEMPLAZAR",
+        "android_client_info": {
+          "package_name": "com.example.patitascocha"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "REEMPLAZAR"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

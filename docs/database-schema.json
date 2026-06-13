@@ -1,0 +1,62 @@
+{
+  "usuarios": {
+    "{uid}": {
+      "id": "{uid}",
+      "email": "usuario@ejemplo.com",
+      "nombre": "María Pérez",
+      "rol": "adoptante",
+      "telefono": "+59170000000",
+      "fecha_registro": 1717516800000
+    }
+  },
+  "mascotas": {
+    "{id_mascota}": {
+      "id": "{id_mascota}",
+      "nombre": "Luna",
+      "especie": "perro",
+      "edad": 2,
+      "tamano": "mediano",
+      "descripcion": "Muy sociable, vacunada.",
+      "fotos": [
+        "https://firebasestorage.googleapis.com/.../luna_1.jpg"
+      ],
+      "estado_adopcion": "disponible",
+      "id_rescatista": "{uid_rescatista}",
+      "fecha_publicacion": 1717516800000
+    }
+  },
+  "mascotas_por_rescatista": {
+    "{uid_rescatista}": {
+      "{id_mascota}": true
+    }
+  },
+  "postulaciones": {
+    "{id_postulacion}": {
+      "id": "{id_postulacion}",
+      "id_mascota": "{id_mascota}",
+      "id_adoptante": "{uid_adoptante}",
+      "respuestas_formulario": {
+        "vivienda": "casa",
+        "otras_mascotas": "no",
+        "experiencia": "Tuve un perro 5 años."
+      },
+      "estado_solicitud": "pendiente",
+      "fecha": 1717516800000
+    }
+  },
+  "postulaciones_por_adoptante": {
+    "{uid_adoptante}": {
+      "{id_postulacion}": true
+    }
+  },
+  "postulaciones_por_mascota": {
+    "{id_mascota}": {
+      "{id_postulacion}": true
+    }
+  },
+  "usuarios_fcm_ejemplo": {
+    "{uid}": {
+      "fcm_token": "token_para_cloud_messaging"
+    }
+  }
+}

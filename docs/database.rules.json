@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "usuarios": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "mascotas": {
+      ".read": "auth != null",
+      "$id_mascota": {
+        ".write": "auth != null && ((!data.exists() && newData.child('id_rescatista').val() == auth.uid) || (data.exists() && data.child('id_rescatista').val() == auth.uid))"
+      }
+    },
+    "mascotas_por_rescatista": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "postulaciones": {
+      ".read": "auth != null",
+      "$id_postulacion": {
+        ".write": "auth != null && ((!data.exists() && newData.child('id_adoptante').val() == auth.uid) || (data.exists() && (data.child('id_adoptante').val() == auth.uid || root.child('mascotas').child(data.child('id_mascota').val()).child('id_rescatista').val() == auth.uid)))"
+      }
+    },
+    "postulaciones_por_adoptante": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$id_postulacion": {
+          ".write": "auth != null && auth.uid == $uid"
+        }
+      }
+    },
+    "postulaciones_por_mascota": {
+      "$id_mascota": {
+        ".read": "auth != null",
+        "$id_postulacion": {
+          ".write": "auth != null && ((!data.exists() && root.child('postulaciones').child($id_postulacion).child('id_adoptante').val() == auth.uid) || root.child('mascotas').child($id_mascota).child('id_rescatista').val() == auth.uid)"
+        }
+      }
+    }
+  }
+}
